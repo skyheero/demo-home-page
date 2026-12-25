@@ -213,7 +213,7 @@
       <section class="wrap">
         <div class="closing">
           <h2>小さな一歩が、猫たちの明日につながります。</h2>
-          <p>このページはSveltia CMSとGitHubの編集フローを試すための架空デモです。団体名、役員名、設立日、事業内容、施設、届出、支援金額は実在の情報ではありません。</p>
+          <p>このページは架空の保護猫団体を紹介するデモです。団体名、役員名、設立日、事業内容、施設、届出、支援金額は実在の情報ではありません。</p>
         </div>
       </section>
     </main>
@@ -318,7 +318,7 @@
         const status = byId('status');
         try {
           const response = await fetch(`https://raw.githubusercontent.com/skyheero/demo-home-page/main/content/home.json?v=${Date.now()}`, { cache: 'no-store' });
-          if (!response.ok) throw new Error(`GitHub HTTP ${response.status}`);
+          if (!response.ok) throw new Error('content_unavailable');
           const content = await response.json();
 
           byId('eyebrow').textContent = content.eyebrow || '';
@@ -372,10 +372,10 @@
             image.hidden = true;
           }
 
-          status.textContent = `GitHubから内容を読み込みました ${new Date().toLocaleTimeString('ja-JP')}`;
+          status.textContent = '';
           document.title = content.site_title || 'さくら日和ねこ会';
         } catch (error) {
-          status.textContent = `ページ内容を読み込めませんでした。${error.message}`;
+          status.textContent = 'ページの内容を読み込めませんでした。時間をおいて、もう一度お試しください。';
           status.className = 'status error';
         }
       }
