@@ -39,6 +39,7 @@
     }
   ],
   "organization_name": "一般社団法人 さくら日和ねこ会",
+  "established_date": "2024年10月20日",
   "representatives": [
     {
       "role": "代表理事",
@@ -53,7 +54,6 @@
       "name": "白石 ゆう"
     }
   ],
-  "established_date": "2024年10月20日",
   "businesses": [
     {
       "title": "第二種動物取扱業に関する動物保護施設の運営",
@@ -80,11 +80,20 @@
   "support_intro": "一回だけの応援と、毎月続ける応援をイメージしたデモです。選んでも決済や申込みは行われません。",
   "one_time_title": "今回だけのご支援",
   "one_time_text": "そのときの気持ちに合わせて、無理のない一回の応援を。",
-  "one_time_amounts": ["1,000円", "3,000円", "5,000円"],
+  "one_time_amounts": [
+    "1,000円",
+    "3,000円",
+    "5,000円",
+    "10,000円"
+  ],
   "one_time_button": "一回の支援を選ぶ",
   "monthly_title": "毎月の継続サポート",
   "monthly_text": "毎月の小さな応援を、猫たちの暮らしを支える力に。",
-  "monthly_amounts": ["500円／月", "1,000円／月", "3,000円／月"],
+  "monthly_amounts": [
+    "500円／月",
+    "1,000円／月",
+    "3,000円／月"
+  ],
   "monthly_button": "月額サポートを選ぶ",
   "image": "",
   "image_alt": ""
