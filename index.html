@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#fff8fa" />
     <meta name="description" content="さくら日和ねこ会。保護猫と新しい家族の出会いを応援する架空の団体によるデモページです。" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <title>さくら日和ねこ会</title>
     <style>
       :root {
@@ -39,7 +40,8 @@
       }
 
       .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--rose-dark); font-weight: 750; text-decoration: none; }
-      .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: var(--pink); color: var(--rose); font-size: 1.15rem; }
+      .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; overflow: hidden; border-radius: 50%; background: var(--pink); }
+      .brand-mark img { display: block; width: 100%; height: 100%; object-fit: cover; }
       nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 34px); }
       nav a { color: var(--ink-soft); font-size: 0.9rem; text-decoration: none; }
       nav a:hover { color: var(--rose-dark); }
@@ -129,7 +131,7 @@
   <body>
     <header class="wrap">
       <a class="brand" href="#top" aria-label="さくら日和ねこ会 トップ">
-        <span class="brand-mark" aria-hidden="true">✿</span>
+        <span class="brand-mark" aria-hidden="true"><img src="favicon.svg" alt="" /></span>
         <span>さくら日和ねこ会</span>
       </a>
       <nav aria-label="ページ内ナビゲーション">
