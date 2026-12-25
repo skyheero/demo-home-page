@@ -82,6 +82,7 @@
 
     <script>
       const dataUrl = 'https://raw.githubusercontent.com/skyheero/demo-home-page/main/content/home.json';
+      const mediaBaseUrl = 'https://raw.githubusercontent.com/skyheero/demo-home-page/main/media/';
       const byId = (id) => document.getElementById(id);
 
       function safeLink(value) {
@@ -92,6 +93,16 @@
         } catch {
           return null;
         }
+      }
+
+      function safeImage(value) {
+        const mediaPrefix = value.startsWith('/') ? '/media/' : 'media/';
+        if (value.startsWith(mediaPrefix)) {
+          const parts = value.slice(mediaPrefix.length).split('/');
+          if (!parts.length || parts.some((part) => !part || part === '.' || part === '..')) return null;
+          return mediaBaseUrl + parts.map(encodeURIComponent).join('/');
+        }
+        return safeLink(value);
       }
 
       async function loadContent() {
@@ -116,7 +127,7 @@
             links.append(link);
           }
 
-          const imageUrl = content.image ? safeLink(content.image) : null;
+          const imageUrl = content.image ? safeImage(content.image) : null;
           const image = byId('image');
           if (imageUrl) {
             image.src = imageUrl;
