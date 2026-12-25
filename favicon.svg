@@ -5,6 +5,6 @@
     <ellipse cx="30" cy="17" rx="7" ry="9" transform="rotate(-7 30 17)"/>
     <ellipse cx="44" cy="20" rx="7" ry="9" transform="rotate(16 44 20)"/>
     <ellipse cx="52" cy="31" rx="6" ry="8" transform="rotate(31 52 31)"/>
-    <path d="M31.8 30.2c-5.1-6.1-14.8-3.2-14.8 4.7 0 7.2 9.1 14.3 14.5 17.2a1.2 1.2 0 0 0 1.1 0c5.5-2.9 14.5-10 14.5-17.2 0-7.9-9.7-10.8-14.8-4.7z"/>
+    <circle cx="32" cy="41" r="10"/>
   </g>
 </svg>
