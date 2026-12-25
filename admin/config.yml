@@ -5,23 +5,39 @@ backend:
   branch: main
   auth_methods: [token]
 
+app_title: "さくら日和ねこ会｜コンテンツ編集"
 media_folder: media
 public_folder: /media
 
 singletons:
   - name: home
-    label: Home Page
+    label: ホームページ
     file: content/home.json
     fields:
-      - { name: eyebrow, label: Small heading, widget: string }
-      - { name: title, label: Page title, widget: string }
-      - { name: intro, label: Introduction, widget: text }
-      - name: links
-        label: Links
+      - { name: site_title, label: サイト名, widget: string }
+      - { name: eyebrow, label: 小さな見出し, widget: string }
+      - { name: title, label: メイン見出し, widget: string }
+      - { name: intro, label: 紹介文, widget: text }
+      - { name: primary_label, label: メインボタンの文字, widget: string }
+      - { name: primary_url, label: メインボタンのリンク先, widget: string }
+      - { name: secondary_label, label: サブボタンの文字, widget: string }
+      - { name: secondary_url, label: サブボタンのリンク先, widget: string }
+      - { name: about_title, label: 活動紹介の見出し, widget: string }
+      - { name: about_text, label: 活動紹介の文章, widget: text }
+      - name: values
+        label: 活動の特徴
         widget: list
-        summary: '{{fields.label}}'
+        summary: '{{fields.title}}'
         fields:
-          - { name: label, label: Link text, widget: string }
-          - { name: url, label: URL, widget: string }
-      - { name: image, label: Optional image, widget: image, required: false }
-      - { name: image_alt, label: Image description, widget: string, required: false }
+          - { name: title, label: 見出し, widget: string }
+          - { name: text, label: 説明, widget: text }
+      - { name: adoption_title, label: 譲渡案内の見出し, widget: string }
+      - name: adoption_steps
+        label: 譲渡までのステップ
+        widget: list
+        summary: '{{fields.title}}'
+        fields:
+          - { name: title, label: 見出し, widget: string }
+          - { name: text, label: 説明, widget: text }
+      - { name: image, label: メイン画像, widget: image, required: false }
+      - { name: image_alt, label: 画像の説明, widget: string, required: false }

@@ -1,83 +1,164 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#10241f" />
-    <meta name="description" content="A small Sveltia CMS and GitHub publishing demo." />
-    <title>Demo Home Page</title>
+    <meta name="theme-color" content="#fff8fa" />
+    <meta name="description" content="さくら日和ねこ会。保護猫と新しい家族の出会いを応援する架空の団体によるデモページです。" />
+    <title>さくら日和ねこ会</title>
     <style>
       :root {
         color-scheme: light;
-        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        color: #18231f;
-        background: #f4f5ef;
+        font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, system-ui, sans-serif;
+        color: #402b34;
+        background: #fff8fa;
         font-synthesis: none;
         text-rendering: optimizeLegibility;
+        --rose: #b94f73;
+        --rose-dark: #853750;
+        --pink: #f8e0e8;
+        --pink-soft: #fff0f4;
+        --ink-soft: #765c66;
+        --line: #efdae1;
       }
 
       * { box-sizing: border-box; }
-
-      body {
-        min-width: 320px;
-        min-height: 100vh;
-        margin: 0;
-        background: radial-gradient(ellipse at top left, #dce9dc 0, transparent 48%), #f4f5ef;
-      }
-
-      header, main, footer {
-        width: min(100% - 40px, 980px);
-        margin-inline: auto;
-      }
+      html { scroll-behavior: smooth; }
+      body { min-width: 320px; min-height: 100vh; margin: 0; background: #fff8fa; }
+      a { color: inherit; }
+      .wrap { width: min(100% - 40px, 1080px); margin-inline: auto; }
 
       header {
+        position: relative;
+        z-index: 1;
         display: flex;
+        min-height: 82px;
         align-items: center;
         justify-content: space-between;
-        min-height: 76px;
-        border-bottom: 1px solid #d8ddd4;
+        border-bottom: 1px solid var(--line);
       }
 
-      .brand { color: #315548; font-size: 0.9rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; }
-      header a, footer a { color: #315548; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-      main { padding-block: clamp(68px, 12vw, 144px) 72px; }
-      .eyebrow { margin: 0 0 20px; color: #577766; font-size: 0.8rem; font-weight: 750; letter-spacing: 0.14em; text-transform: uppercase; }
-      h1 { max-width: 760px; margin: 0; color: #142b23; font-size: clamp(2.8rem, 8vw, 6rem); letter-spacing: -0.065em; line-height: 0.98; }
-      .intro { max-width: 650px; margin: 28px 0 0; color: #46574e; font-size: clamp(1.05rem, 2.4vw, 1.3rem); line-height: 1.7; white-space: pre-wrap; }
-      .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
-      .links a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border: 1px solid #aebdb1; border-radius: 8px; color: #1d4738; font-weight: 650; text-decoration: none; }
-      .links a:first-child { border-color: #204d3c; background: #204d3c; color: white; }
-      .links a:hover { transform: translateY(-1px); }
-      .hero-image { display: block; width: min(100%, 760px); max-height: 430px; margin-top: 48px; border-radius: 12px; object-fit: cover; }
-      .status { min-height: 1.5em; margin-top: 44px; color: #718078; font-size: 0.85rem; }
-      .error { color: #a13d35; }
-      footer { padding: 20px 0 36px; border-top: 1px solid #d8ddd4; color: #65736a; font-size: 0.85rem; }
+      .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--rose-dark); font-weight: 750; text-decoration: none; }
+      .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: var(--pink); color: var(--rose); font-size: 1.15rem; }
+      nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 34px); }
+      nav a { color: var(--ink-soft); font-size: 0.9rem; text-decoration: none; }
+      nav a:hover { color: var(--rose-dark); }
 
-      @media (max-width: 560px) {
-        header, main, footer { width: min(100% - 32px, 980px); }
-        header { min-height: 64px; }
-        .links { align-items: stretch; flex-direction: column; }
-        .links a { justify-content: center; }
+      .hero { position: relative; overflow: hidden; padding: clamp(72px, 12vw, 142px) 0 92px; }
+      .hero::before, .hero::after { position: absolute; z-index: 0; border-radius: 50%; content: ""; pointer-events: none; }
+      .hero::before { top: 42px; right: max(-115px, calc((100vw - 1180px) / 2)); width: 390px; height: 390px; background: radial-gradient(circle at 42% 39%, #f9e3ea, #fbeef2 68%, transparent 69%); opacity: 0.9; }
+      .hero::after { top: 118px; right: max(20px, calc((100vw - 1030px) / 2)); width: 250px; height: 250px; border: 1px solid #edc7d3; opacity: 0.75; }
+      .hero-inner { position: relative; z-index: 1; max-width: 760px; }
+      .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 24px; color: var(--rose-dark); font-size: 0.84rem; font-weight: 700; letter-spacing: 0.06em; }
+      .eyebrow::before { width: 8px; height: 8px; border-radius: 50%; background: #dc89a3; content: ""; }
+      h1 { max-width: 760px; margin: 0; color: #4a2937; font-size: clamp(2.6rem, 8vw, 5.7rem); font-weight: 700; letter-spacing: -0.07em; line-height: 1.28; white-space: pre-line; }
+      .intro { max-width: 650px; margin: 22px 0 0; color: var(--ink-soft); font-size: clamp(1rem, 2.3vw, 1.18rem); line-height: 2; white-space: pre-wrap; }
+      .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 34px; }
+      .button { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; padding: 0 22px; border: 1px solid var(--rose); border-radius: 999px; color: var(--rose-dark); font-size: 0.94rem; font-weight: 700; text-decoration: none; transition: transform 150ms ease, background 150ms ease; }
+      .button:hover { transform: translateY(-2px); }
+      .button.primary { background: var(--rose); color: white; }
+      .button.primary:hover { background: var(--rose-dark); }
+      .button.secondary { background: #fffafd; }
+
+      section { padding: 78px 0; }
+      .section-heading { max-width: 680px; margin: 0 auto 38px; text-align: center; }
+      .section-heading p { margin: 0 0 12px; color: var(--rose); font-size: 0.78rem; font-weight: 750; letter-spacing: 0.16em; text-transform: uppercase; }
+      h2 { margin: 0; color: #4a2937; font-size: clamp(1.8rem, 4vw, 2.65rem); letter-spacing: -0.045em; line-height: 1.45; }
+      .section-copy { max-width: 700px; margin: 18px auto 0; color: var(--ink-soft); line-height: 1.9; white-space: pre-wrap; }
+      .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+      .card { min-height: 205px; padding: 26px; border: 1px solid var(--line); border-radius: 18px; background: #fffdfd; }
+      .card-number { display: grid; width: 36px; height: 36px; place-items: center; margin-bottom: 18px; border-radius: 50%; background: var(--pink-soft); color: var(--rose); font-size: 0.88rem; font-weight: 750; }
+      .card h3 { margin: 0; color: #563441; font-size: 1.08rem; }
+      .card p { margin: 10px 0 0; color: var(--ink-soft); font-size: 0.94rem; line-height: 1.85; white-space: pre-wrap; }
+      .adoption { background: #fff0f4; }
+      .adoption .card { border-color: #f1d4de; background: rgba(255, 255, 255, 0.72); }
+      .closing { padding: 76px 24px; border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(135deg, #fff1f5, #fffafc 70%); text-align: center; }
+      .closing p { max-width: 620px; margin: 14px auto 0; color: var(--ink-soft); line-height: 1.9; }
+      .hero-image { display: block; width: min(100%, 760px); max-height: 430px; margin: 30px auto 0; border-radius: 18px; object-fit: cover; }
+      [hidden] { display: none !important; }
+      .status { min-height: 1.5em; margin: 18px 0 0; color: #866d77; font-size: 0.78rem; text-align: center; }
+      .error { color: #a13d35; }
+      footer { margin-top: 72px; padding: 28px 0 36px; border-top: 1px solid var(--line); color: #866d77; font-size: 0.78rem; line-height: 1.8; text-align: center; }
+      footer p { margin: 0; }
+
+      @media (max-width: 720px) {
+        .wrap { width: min(100% - 32px, 1080px); }
+        header { min-height: 70px; }
+        nav { gap: 14px; }
+        nav a { font-size: 0.8rem; }
+        .hero::before { top: 8px; right: -175px; width: 310px; height: 310px; }
+        .hero::after { top: 58px; right: -76px; width: 210px; height: 210px; }
+        .hero { padding: 72px 0 64px; }
+        section { padding: 58px 0; }
+        .cards { grid-template-columns: 1fr; }
+        .card { min-height: 0; }
+      }
+
+      @media (max-width: 430px) {
+        .brand { gap: 8px; font-size: 0.86rem; }
+        .brand-mark { width: 32px; height: 32px; }
+        nav { gap: 11px; }
+        nav a { font-size: 0.73rem; }
       }
     </style>
   </head>
   <body>
-    <header>
-      <span class="brand">Demo Home Page</span>
-      <a href="/demo-home-page/admin/">Edit page</a>
+    <header class="wrap">
+      <a class="brand" href="#top" aria-label="さくら日和ねこ会 トップ">
+        <span class="brand-mark" aria-hidden="true">✿</span>
+        <span>さくら日和ねこ会</span>
+      </a>
+      <nav aria-label="ページ内ナビゲーション">
+        <a href="#about">私たちについて</a>
+        <a href="#adoption">譲渡までの流れ</a>
+      </nav>
     </header>
 
-    <main>
-      <p class="eyebrow" id="eyebrow">Loading page content…</p>
-      <h1 id="title">A page you can edit</h1>
-      <p class="intro" id="intro">Loading the latest content from GitHub.</p>
-      <nav class="links" id="links" aria-label="Page links"></nav>
-      <img class="hero-image" id="image" alt="" hidden />
-      <p class="status" id="status" role="status" aria-live="polite"></p>
+    <main id="top">
+      <section class="hero">
+        <div class="wrap hero-inner">
+          <p class="eyebrow" id="eyebrow">保護猫と家族をつなぐ</p>
+          <h1 id="title">すべての猫に、
+安心できる毎日を。</h1>
+          <p class="intro" id="intro">ページの内容を読み込んでいます。</p>
+          <div class="actions">
+            <a class="button primary" id="primary-action" href="#adoption">譲渡までの流れ</a>
+            <a class="button secondary" id="secondary-action" href="#about">私たちの活動</a>
+          </div>
+          <img class="hero-image" id="image" alt="" hidden />
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="wrap" id="about">
+        <div class="section-heading">
+          <p>About us</p>
+          <h2 id="about-title">猫のペースに合わせた出会いを</h2>
+          <p class="section-copy" id="about-text"></p>
+        </div>
+        <div class="cards" id="values"></div>
+      </section>
+
+      <section class="adoption" id="adoption">
+        <div class="wrap">
+          <div class="section-heading">
+            <p>Adoption</p>
+            <h2 id="adoption-title">家族になるまで</h2>
+          </div>
+          <div class="cards" id="steps"></div>
+        </div>
+      </section>
+
+      <section class="wrap">
+        <div class="closing">
+          <h2>小さな一歩が、猫たちの明日につながります。</h2>
+          <p>このページは、Sveltia CMSとGitHubの編集フローを試すために作った架空の団体のデモです。掲載情報や活動内容は実在しません。</p>
+        </div>
+      </section>
     </main>
 
-    <footer>
-      Content is edited with Sveltia CMS and stored in a public GitHub repository.
+    <footer class="wrap">
+      <p>さくら日和ねこ会 | 架空の保護猫団体によるデモサイト</p>
     </footer>
 
     <script>
@@ -89,7 +170,7 @@
         try {
           const parsed = new URL(value, window.location.href);
           if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
-          return value.startsWith('/') ? `${parsed.pathname}${parsed.search}${parsed.hash}` : parsed.href;
+          return value.startsWith('/') || value.startsWith('#') ? `${parsed.pathname}${parsed.search}${parsed.hash}` : parsed.href;
         } catch {
           return null;
         }
@@ -105,27 +186,51 @@
         return safeLink(value);
       }
 
+      function renderCards(target, entries) {
+        const container = byId(target);
+        container.replaceChildren();
+        for (const [index, entry] of (Array.isArray(entries) ? entries : []).entries()) {
+          const article = document.createElement('article');
+          article.className = 'card';
+          const number = document.createElement('span');
+          number.className = 'card-number';
+          number.textContent = String(index + 1).padStart(2, '0');
+          const heading = document.createElement('h3');
+          heading.textContent = entry.title || '';
+          const body = document.createElement('p');
+          body.textContent = entry.text || '';
+          article.append(number, heading, body);
+          container.append(article);
+        }
+      }
+
       async function loadContent() {
         const status = byId('status');
         try {
-          const response = await fetch(`${dataUrl}?v=${Date.now()}`, { cache: 'no-store' });
-          if (!response.ok) throw new Error(`GitHub returned HTTP ${response.status}`);
+          const response = await fetch(`https://raw.githubusercontent.com/skyheero/demo-home-page/main/content/home.json?v=${Date.now()}`, { cache: 'no-store' });
+          if (!response.ok) throw new Error(`GitHub HTTP ${response.status}`);
           const content = await response.json();
 
           byId('eyebrow').textContent = content.eyebrow || '';
           byId('title').textContent = content.title || '';
           byId('intro').textContent = content.intro || '';
+          byId('about-title').textContent = content.about_title || '';
+          byId('about-text').textContent = content.about_text || '';
+          byId('adoption-title').textContent = content.adoption_title || '';
 
-          const links = byId('links');
-          links.replaceChildren();
-          for (const item of Array.isArray(content.links) ? content.links : []) {
-            const href = safeLink(item.url || '');
-            if (!href || !item.label) continue;
-            const link = document.createElement('a');
-            link.href = href;
-            link.textContent = item.label;
-            links.append(link);
+          for (const [id, labelKey, urlKey] of [
+            ['primary-action', 'primary_label', 'primary_url'],
+            ['secondary-action', 'secondary_label', 'secondary_url'],
+          ]) {
+            const link = byId(id);
+            const href = safeLink(content[urlKey] || '');
+            link.textContent = content[labelKey] || '';
+            if (href) link.href = href;
+            link.hidden = !href || !content[labelKey];
           }
+
+          renderCards('values', content.values);
+          renderCards('steps', content.adoption_steps);
 
           const imageUrl = content.image ? safeImage(content.image) : null;
           const image = byId('image');
@@ -138,10 +243,10 @@
             image.hidden = true;
           }
 
-          status.textContent = `Content loaded from GitHub at ${new Date().toLocaleTimeString()}. Reload after publishing changes.`;
-          document.title = content.title || 'Demo Home Page';
+          status.textContent = `GitHubから内容を読み込みました ${new Date().toLocaleTimeString('ja-JP')}`;
+          document.title = content.site_title || 'さくら日和ねこ会';
         } catch (error) {
-          status.textContent = `Could not load page content from GitHub. ${error.message}`;
+          status.textContent = `ページ内容を読み込めませんでした。${error.message}`;
           status.className = 'status error';
         }
       }

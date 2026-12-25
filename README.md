@@ -1,21 +1,19 @@
-# Demo Home Page
+# さくら日和ねこ会
 
-A tiny static page used to try Sveltia CMS with a GitHub content workflow.
+さくら色を中心にした、架空の保護猫団体のホームページです。Sveltia CMSとGitHubでページの内容を編集するデモとして作っています。
 
-## Git flow
+## 編集の流れ
 
-1. Open `/demo-home-page/admin/` on the Pine64 portal.
-2. Sign in to GitHub with a fine-grained personal access token that can write to this repository.
-3. Edit and publish the Home Page entry. Sveltia commits `content/home.json` to `main`.
-4. Open or reload `/demo-home-page/`. The page fetches the latest public JSON from this repository.
+1. Pine64のローカルネットワークから `/demo-home-page/admin/` を開きます。
+2. GitHubのfine-grained personal access tokenでサインインします。対象はこのrepositoryに絞り、ContentsのRead and writeを許可します。
+3. 「ホームページ」を編集して保存します。Sveltia CMSが `content/home.json` を `main` にcommitします。
+4. `/demo-home-page/` を再読み込みすると、GitHubから最新の公開内容を読み込みます。
 
-The public page is served by Pine64 Nginx. The repository is public, so the content and media are public. The CMS token is entered in the browser and is not stored in this repository.
+ホームページにはAdminへのリンクを表示していません。公開repositoryのため、内容とアップロード画像は誰でも閲覧できます。tokenはブラウザーで入力し、このrepositoryには保存しません。
 
-## Files
+## ファイル
 
-- `index.html` is the public page.
-- `admin/index.html` and `admin/config.yml` are the Sveltia CMS editor and config.
-- `content/home.json` is the content edited in Sveltia.
-- `media/` holds uploaded public images.
-
-The CMS loads from unpkg. The public page reads JSON from `raw.githubusercontent.com` so content edits can appear on Pine64 without a separate repository sync service.
+- `index.html` は日本語のホームページです。
+- `admin/index.html` と `admin/config.yml` はSveltia CMSの画面と設定です。
+- `content/home.json` はCMSから編集するページ内容です。
+- `media/` は公開する画像の保存先です。

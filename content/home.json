@@ -1,15 +1,41 @@
 {
-  "eyebrow": "Sveltia CMS trial",
-  "title": "A page you can edit",
-  "intro": "This home page is served from Pine64. Its content comes from this public GitHub repository, so edits published in Sveltia can appear here after a reload.",
-  "links": [
+  "site_title": "さくら日和ねこ会",
+  "eyebrow": "架空の保護猫団体｜デモサイト",
+  "title": "すべての猫に、\n安心できる毎日を。",
+  "intro": "さくら日和ねこ会は、保護猫と新しい家族の出会いを応援する架空の団体です。猫の気持ちとペースを大切にしながら、安心して暮らせるご縁をつないでいく活動を紹介します。",
+  "primary_label": "譲渡までの流れ",
+  "primary_url": "#adoption",
+  "secondary_label": "私たちの活動",
+  "secondary_url": "#about",
+  "about_title": "猫のペースに合わせた出会いを",
+  "about_text": "保護された猫が落ち着いて過ごせる環境を整え、性格や健康状態を見守りながら、新しい家族との出会いをお手伝いします。",
+  "values": [
     {
-      "label": "Open the Sveltia editor",
-      "url": "/demo-home-page/admin/"
+      "title": "安心できる保護",
+      "text": "猫が安心して過ごせる場所を用意し、一頭ずつの様子に合わせてお世話します。"
     },
     {
-      "label": "View the GitHub repository",
-      "url": "https://github.com/skyheero/demo-home-page"
+      "title": "ていねいなご紹介",
+      "text": "性格や暮らし方をお伝えして、猫とご家族がお互いを知る時間を大切にします。"
+    },
+    {
+      "title": "迎えた後も一緒に",
+      "text": "新しい暮らしに慣れるまで、日々のケアや環境づくりを一緒に考えます。"
+    }
+  ],
+  "adoption_title": "家族になるまで",
+  "adoption_steps": [
+    {
+      "title": "猫を知る",
+      "text": "プロフィールや普段の様子を見て、気になる猫との出会いを探します。"
+    },
+    {
+      "title": "ゆっくり相談",
+      "text": "ご家族の暮らしや住まいについて話し、猫との相性を一緒に考えます。"
+    },
+    {
+      "title": "新しい暮らしへ",
+      "text": "準備を整えてお迎えします。猫が環境に慣れるまで、焦らず見守ります。"
     }
   ],
   "image": "",
