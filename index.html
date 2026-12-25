@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10241f" />
+    <meta name="description" content="A small Sveltia CMS and GitHub publishing demo." />
+    <title>Demo Home Page</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #18231f;
+        background: #f4f5ef;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        background: radial-gradient(ellipse at top left, #dce9dc 0, transparent 48%), #f4f5ef;
+      }
+
+      header, main, footer {
+        width: min(100% - 40px, 980px);
+        margin-inline: auto;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 76px;
+        border-bottom: 1px solid #d8ddd4;
+      }
+
+      .brand { color: #315548; font-size: 0.9rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; }
+      header a, footer a { color: #315548; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+      main { padding-block: clamp(68px, 12vw, 144px) 72px; }
+      .eyebrow { margin: 0 0 20px; color: #577766; font-size: 0.8rem; font-weight: 750; letter-spacing: 0.14em; text-transform: uppercase; }
+      h1 { max-width: 760px; margin: 0; color: #142b23; font-size: clamp(2.8rem, 8vw, 6rem); letter-spacing: -0.065em; line-height: 0.98; }
+      .intro { max-width: 650px; margin: 28px 0 0; color: #46574e; font-size: clamp(1.05rem, 2.4vw, 1.3rem); line-height: 1.7; white-space: pre-wrap; }
+      .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+      .links a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border: 1px solid #aebdb1; border-radius: 8px; color: #1d4738; font-weight: 650; text-decoration: none; }
+      .links a:first-child { border-color: #204d3c; background: #204d3c; color: white; }
+      .links a:hover { transform: translateY(-1px); }
+      .hero-image { display: block; width: min(100%, 760px); max-height: 430px; margin-top: 48px; border-radius: 12px; object-fit: cover; }
+      .status { min-height: 1.5em; margin-top: 44px; color: #718078; font-size: 0.85rem; }
+      .error { color: #a13d35; }
+      footer { padding: 20px 0 36px; border-top: 1px solid #d8ddd4; color: #65736a; font-size: 0.85rem; }
+
+      @media (max-width: 560px) {
+        header, main, footer { width: min(100% - 32px, 980px); }
+        header { min-height: 64px; }
+        .links { align-items: stretch; flex-direction: column; }
+        .links a { justify-content: center; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="brand">Demo Home Page</span>
+      <a href="/demo-home-page/admin/">Edit page</a>
+    </header>
+
+    <main>
+      <p class="eyebrow" id="eyebrow">Loading page content…</p>
+      <h1 id="title">A page you can edit</h1>
+      <p class="intro" id="intro">Loading the latest content from GitHub.</p>
+      <nav class="links" id="links" aria-label="Page links"></nav>
+      <img class="hero-image" id="image" alt="" hidden />
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </main>
+
+    <footer>
+      Content is edited with Sveltia CMS and stored in a public GitHub repository.
+    </footer>
+
+    <script>
+      const dataUrl = 'https://raw.githubusercontent.com/skyheero/demo-home-page/main/content/home.json';
+      const byId = (id) => document.getElementById(id);
+
+      function safeLink(value) {
+        try {
+          const parsed = new URL(value, window.location.href);
+          if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
+          return value.startsWith('/') ? `${parsed.pathname}${parsed.search}${parsed.hash}` : parsed.href;
+        } catch {
+          return null;
+        }
+      }
+
+      async function loadContent() {
+        const status = byId('status');
+        try {
+          const response = await fetch(`${dataUrl}?v=${Date.now()}`, { cache: 'no-store' });
+          if (!response.ok) throw new Error(`GitHub returned HTTP ${response.status}`);
+          const content = await response.json();
+
+          byId('eyebrow').textContent = content.eyebrow || '';
+          byId('title').textContent = content.title || '';
+          byId('intro').textContent = content.intro || '';
+
+          const links = byId('links');
+          links.replaceChildren();
+          for (const item of Array.isArray(content.links) ? content.links : []) {
+            const href = safeLink(item.url || '');
+            if (!href || !item.label) continue;
+            const link = document.createElement('a');
+            link.href = href;
+            link.textContent = item.label;
+            links.append(link);
+          }
+
+          const imageUrl = content.image ? safeLink(content.image) : null;
+          const image = byId('image');
+          if (imageUrl) {
+            image.src = imageUrl;
+            image.alt = content.image_alt || '';
+            image.hidden = false;
+          } else {
+            image.removeAttribute('src');
+            image.hidden = true;
+          }
+
+          status.textContent = `Content loaded from GitHub at ${new Date().toLocaleTimeString()}. Reload after publishing changes.`;
+          document.title = content.title || 'Demo Home Page';
+        } catch (error) {
+          status.textContent = `Could not load page content from GitHub. ${error.message}`;
+          status.className = 'status error';
+        }
+      }
+
+      loadContent();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "eyebrow": "Sveltia CMS trial",
+  "title": "A page you can edit",
+  "intro": "This home page is served from Pine64. Its content comes from this public GitHub repository, so edits published in Sveltia can appear here after a reload.",
+  "links": [
+    {
+      "label": "Open the Sveltia editor",
+      "url": "/demo-home-page/admin/"
+    },
+    {
+      "label": "View the GitHub repository",
+      "url": "https://github.com/skyheero/demo-home-page"
+    }
+  ],
+  "image": "",
+  "image_alt": ""
+}

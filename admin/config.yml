@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+backend:
+  name: github
+  repo: skyheero/demo-home-page
+  branch: main
+  auth_methods: [token]
+
+media_folder: media
+public_folder: https://raw.githubusercontent.com/skyheero/demo-home-page/main/media
+
+singletons:
+  - name: home
+    label: Home Page
+    file: content/home.json
+    fields:
+      - { name: eyebrow, label: Small heading, widget: string }
+      - { name: title, label: Page title, widget: string }
+      - { name: intro, label: Introduction, widget: text }
+      - name: links
+        label: Links
+        widget: list
+        summary: '{{fields.label}}'
+        fields:
+          - { name: label, label: Link text, widget: string }
+          - { name: url, label: URL, widget: string }
+      - { name: image, label: Optional image, widget: image, required: false }
+      - { name: image_alt, label: Image description, widget: string, required: false }
