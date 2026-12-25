@@ -39,5 +39,35 @@ singletons:
         fields:
           - { name: title, label: 見出し, widget: string }
           - { name: text, label: 説明, widget: text }
+      - { name: organization_name, label: 法人名, widget: string }
+      - { name: established_date, label: 設立年月日, widget: string }
+      - name: representatives
+        label: 役員
+        widget: list
+        summary: '{{fields.role}}　{{fields.name}}'
+        fields:
+          - { name: role, label: 役職, widget: string }
+          - { name: name, label: 氏名, widget: string }
+      - name: businesses
+        label: 主な事業内容
+        widget: list
+        summary: '{{fields.title}}'
+        fields:
+          - { name: title, label: 事業名, widget: string }
+          - { name: text, label: 説明, widget: text }
+      - { name: support_title, label: 支援セクションの見出し, widget: string }
+      - { name: support_intro, label: 支援セクションの説明, widget: text }
+      - { name: one_time_title, label: 一回支援の見出し, widget: string }
+      - { name: one_time_text, label: 一回支援の説明, widget: text }
+      - name: one_time_amounts
+        label: 一回支援の金額表示
+        widget: list
+      - { name: one_time_button, label: 一回支援ボタン, widget: string }
+      - { name: monthly_title, label: 継続支援の見出し, widget: string }
+      - { name: monthly_text, label: 継続支援の説明, widget: text }
+      - name: monthly_amounts
+        label: 継続支援の金額表示
+        widget: list
+      - { name: monthly_button, label: 継続支援ボタン, widget: string }
       - { name: image, label: メイン画像, widget: image, required: false }
       - { name: image_alt, label: 画像の説明, widget: string, required: false }
